@@ -1,0 +1,17 @@
+[package]
+name = "esp-p4-ota"
+version = "0.1.0"
+edition = "2021"
+description = "A/B-slot OTA state with automatic rollback for ESP32-P4 firmware. Bootloader reads otadata, increments boot-attempt counter for unverified slots, and rolls back to the last known-good slot after the configured attempt limit. App calls `mark_boot_succeeded()` once it reaches a healthy state. Pure Rust no_std core + ROM-flash helpers (read/erase/write)."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/babasha/esp-p4-ota"
+readme = "README.md"
+keywords = ["esp32p4", "no-std", "embedded", "espressif", "ota"]
+categories = ["embedded", "no-std", "hardware-support"]
+
+[lib]
+name = "p4_ota"
+path = "src/lib.rs"
+
+[features]
+default = []
